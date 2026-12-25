@@ -1,0 +1,3713 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar ka background halka grey taake white boxes wazeh hon */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f4f4f4; 
+    padding: 12px 40px;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* White Background aur Gol Edge wala Box */
+.white-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #ffffff;
+    border-radius: 14px;      
+    padding: 8px 16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); 
+}
+
+/* Red Circle Icon */
+.icon-circle {
+    width: 34px;
+    height: 34px;
+    background-color: #d31118;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+}
+
+.box-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.bold-text {
+    font-size: 13px;
+    font-weight: bold;
+    color: #222222;
+}
+.small-text {
+    font-size: 11px;
+    color: #777777;
+}
+
+.sub-location {
+    font-size: 12px;
+    color: #555555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+
+}
+.bounce-arrow {
+    font-size: 10px;
+    display: inline-block;
+    transition: 0.3s ease;
+}
+
+/* Center Logo */
+.nav-logo img {
+    height: 60px;
+    object-fit: contain;
+}
+
+.red-doc-icon {
+    color: #d31118;
+    font-size: 18px;
+    margin-left: 8px;
+}
+
+/* Cart & Menu */
+.cart-icon {
+    position: relative;
+    font-size: 24px;
+    color: #d31118;
+    cursor: pointer;
+}
+
+.count {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    background-color: #d31118;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+.hamburger-btn {
+    background-color: #ffffff;
+    color: #d31118;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.kababjees-image {
+  width: 92%;
+  height:560px;
+  margin: 20px auto;
+  border-radius: 40px;
+  display: block;
+  overflow: hidden;
+}
+
+.kababjees-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 1. Sab categories ko ek line mein rakhne ke liye */
+.categories {
+  display: flex;
+  flex-wrap: wrap;        /* Screen se bahar jaane wali images ko neeche wali line mein layega */
+  align-items: center;
+  gap: 20px;
+  padding: 20px;          /* Kinaron se thora fasla dene ke liye */
+}
+/* 2. Har category aur "Sando" text ko image ke niche rakhne ke liye */
+.category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  
+  /* Hover par narmi se bada aur wapas chota hone ke liye */
+  transition: transform 0.3s ease;
+}
+
+/* 3. Mouse le jaane par bada, aur hatane par wapas chota */
+.category:hover {
+  transform: scale(1.15);
+}
+
+/* 4. Image ka size aur halka rang se tez rang mein aane ki animation */
+.category img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.category-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  gap: 10px;
+}
+
+.nav-arrow {
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #555;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.nav-arrow:hover {
+  color: #e31823;
+}
+
+.category-pills {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  flex-grow: 1;
+  padding: 4px 2px;
+}
+
+.category-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  background-color: #ffffff;
+  color: #111111;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover aur Active Button dono par Red */
+.pill:hover,
+.pill.active {
+  background-color: #e31823;
+  color: #ffffff;
+  border-color: #e31823;
+}
+
+/* --- 2. Search Bar --- */
+.search-section {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 500px;
+  max-width: 90%;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  padding: 6px 8px 6px 15px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+.search-icon {
+  background: #e63928;
+  color: white;
+  padding: 6px 9px;
+  border-radius: 50%;
+  font-size: 12px;
+  margin-right: 10px;
+}
+.search-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  color: #555;
+}
+
+.search-btn {
+  background: #e63928;
+  color: white;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* --- 3. Popular Items Cards --- */
+.popular-section {
+  padding: 10px 40px 50px;
+}
+.section-header h2 {
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 5px;
+  color: #111;
+}
+.section-header h2 span {
+  color: #e63928;
+}
+.section-header p {
+  color: #666;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.food-card {
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-img {
+  background: #d91c1c;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 230px;
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.food-card:hover .card-img img {
+  transform: scale(1.06);
+}
+
+.food-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 12px 0 8px;
+  color: #111;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  color: #666;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.add-btn {
+  background: #e63928;
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  background: #c52819;
+}
+/* --- 1. Category Banner --- */
+.category-banner {
+  padding: 10px 40px 25px;
+}
+.category-banner img {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+  object-fit: cover;
+}
+
+/* --- 2. Menu Cards with Description --- */
+.menu-section {
+  padding: 0 40px 50px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.food-card {
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-img {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 230px;
+}
+
+.orange-bg {
+  background: #ff5500;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.food-card:hover .card-img img {
+  transform: scale(1.06);
+}
+
+.food-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 12px 0 6px;
+  color: #111;
+}
+
+/* Description Text (2 lines tak limit) */
+.food-card .desc {
+  font-size: 12.5px;
+  color: #666;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  height: 35px;
+  overflow: hidden;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  color: #111;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.add-btn {
+  background: #e63928;
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  background: #c52819;
+}
+
+/* --- 3. Floating Corner Buttons --- */
+.floating-search, .floating-top {
+  position: fixed;
+  bottom: 25px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e63928;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+}
+
+.floating-search {
+  left: 20px;
+}
+
+.floating-top {
+  right: 20px;
+  font-weight: bold;
+}
+/* Card ke gird halka border aur padding dene ke liye */
+.bordered-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 18px;
+  padding: 10px;
+  background: #ffffff;
+}
+
+/* Green Range Banner Styling */
+.category-banner {
+  padding: 10px 40px 25px;
+    background: white;
+}
+.category-banner img {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+  object-fit: cover;
+}
+.menu-section {
+  padding: 10px 40px 40px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.bordered-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 18px;
+  padding: 10px;
+  background: #fff;
+  transition: transform 0.3s ease;
+}
+
+.bordered-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-img {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 230px;
+}
+
+.black-bg {
+  background: #000000;
+}
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.bordered-card:hover .card-img img {
+  transform: scale(1.06);
+}
+
+.food-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 12px 0 6px;
+  color: #111;
+}
+
+.food-card .desc {
+  font-size: 12.5px;
+  color: #666;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  height: 35px;
+  overflow: hidden;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  color: #111;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.add-btn {
+  background: #e63928;
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.category-banner {
+  padding: 10px 40px 25px;
+}
+
+.category-banner img {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+  object-fit: cover;
+}
+/* Main Card Container */
+.food-card.bordered-card {
+  width: 280px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Hover Effect */
+.food-card.bordered-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Image Container with Black Background */
+.card-img.black-bg {
+  width: 100%;
+  height: 180px;
+  background-color: #000000;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Food Image */
+.card-img.black-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.food-card.bordered-card:hover .card-img img {
+  transform: scale(1.05);
+}
+
+/* Heading */
+.food-card h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222222;
+  margin: 0 0 8px 0;
+}
+
+/* Description */
+.food-card .desc {
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.4;
+  margin: 0 0 15px 0;
+}
+
+/* Price and Button Row */
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 10px;
+}
+
+/* Price Text */
+.price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #e63946;
+}
+
+/* Plus (+) Button */
+.add-btn {
+  width: 34px;
+  height: 34px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #c1121f;
+  transform: scale(1.1);
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Individual Food Card */
+.food-card {
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #111;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 4px 4px;
+}
+
+.food-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #111111;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 6px;
+}
+
+.food-desc {
+  font-size: 13px;
+  color: #555555;
+  line-height: 1.45;
+  margin-bottom: 16px;
+  flex: 1; /* Pushes price & '+' button to bottom evenly */
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.price {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.price small {
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 3px;
+}
+
+.add-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: none;
+  background-color: #e64a45;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #cc3732;
+}
+
+/* Floating Bottom Buttons */
+.float-btn {
+  position: fixed;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: none;
+  background-color: #e64a45;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(230, 74, 69, 0.35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.float-btn:hover {
+  transform: scale(1.06);
+}
+
+.float-search {
+  left: 20px;
+}
+
+.float-top {
+  right: 20px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .section-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* SANDO Section & Banner */
+.sando-section {
+  margin-top: 60px;
+  padding-top: 20px;
+}
+
+.sando-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.banner-img {
+  width: 170px;
+  height: auto;
+  object-fit: contain;
+}
+
+.banner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sando-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 96px;
+  font-weight: 700;
+  color: #e31e24;
+  line-height: 0.92;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.sando-tagline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #111111;
+  margin-top: 6px;
+}
+
+/* Responsive adjustments for Sando Banner */
+@media (max-width: 768px) {
+  .sando-banner {
+    gap: 12px;
+  }
+  .banner-img {
+    width: 100px;
+  }
+  .sando-title {
+    font-size: 58px;
+  }
+  .sando-tagline {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-img {
+    width: 75px;
+  }
+  .sando-title {
+    font-size: 44px;
+  }
+  .sando-tagline {
+    font-size: 13px;
+  }
+}
+/* EXCLUSIVE DEALS Banner */
+.deals-section {
+  margin-top: 70px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.deals-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.deals-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.deals-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 86px;
+  font-weight: 700;
+  color: #e31e24;
+  line-height: 0.9;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(-2deg); /* Slight tilted style like the banner */
+  z-index: 2;
+}
+
+.deals-left-img {
+  width: 145px;
+  height: auto;
+  margin-right: -25px;
+  margin-top: 45px;
+  z-index: 3;
+}
+
+.deals-right-img {
+  width: 220px;
+  height: auto;
+  margin-left: -15px;
+  z-index: 3;
+}
+
+.deals-tagline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111111;
+  margin-top: 12px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .deals-title {
+    font-size: 52px;
+  }
+  .deals-left-img {
+    width: 90px;
+    margin-right: -12px;
+    margin-top: 25px;
+  }
+  .deals-right-img {
+    width: 135px;
+    margin-left: -8px;
+  }
+  .deals-tagline {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .deals-title {
+    font-size: 38px;
+  }
+  .deals-left-img {
+    width: 68px;
+  }
+  .deals-right-img {
+    width: 100px;
+  }
+  .deals-tagline {
+    font-size: 13px;
+  }
+}
+/* SUMMER DEALS Banner */
+.summer-section {
+  margin-top: 70px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.summer-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+
+.summer-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.summer-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 86px;
+  font-weight: 700;
+  color: #e31e24;
+  line-height: 0.9;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(-2deg);
+  z-index: 2;
+}
+
+.summer-left-img {
+  width: 155px;
+  height: auto;
+  margin-right: -22px;
+  margin-top: 55px;
+  z-index: 3;
+}
+
+.summer-right-img {
+  width: 190px;
+  height: auto;
+  margin-left: -18px;
+  margin-top: 10px;
+  z-index: 3;
+}
+
+.summer-tagline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111111;
+  margin-top: 12px;
+}
+
+/* Responsive Adjustments for Summer Banner */
+@media (max-width: 768px) {
+  .summer-title {
+    font-size: 52px;
+  }
+  .summer-left-img {
+    width: 95px;
+    margin-right: -12px;
+    margin-top: 30px;
+  }
+  .summer-right-img {
+    width: 120px;
+    margin-left: -10px;
+  }
+  .summer-tagline {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .summer-title {
+    font-size: 38px;
+  }
+  .summer-left-img {
+    width: 70px;
+  }
+  .summer-right-img {
+    width: 90px;
+  }
+  .summer-tagline {
+    font-size: 13px;
+  }
+}
+/* ==================== SUMMER DEAL 1 CARD CSS ==================== */
+.food-card {
+  width: 290px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==================== NEW ARRIVAL BANNER CSS ==================== */
+.new-arrival-banner {
+  text-align: center;
+  margin: 40px auto;
+  padding: 0 15px;
+  font-family: 'Poppins', sans-serif;
+}
+.banner-img {
+  max-width: 550px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 12px auto;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+/* ==================== CARDS GRID ==================== */
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 25px 20px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.food-card {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-3px);
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0 4px 4px;
+}
+
+.card-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.45;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #c1121f;
+}
+
+/* ==================== FLOATING BUTTONS ==================== */
+.floating-btn {
+  position: fixed;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
+  z-index: 200;
+}
+
+.search-float {
+  left: 20px;
+}
+
+.top-float {
+  right: 20px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== SIRACHA WRAP CARD CSS ==================== */
+.food-card {
+  position: relative;
+  width: 290px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+}
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 28px 0;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==================== MEAL DEALS BANNER CSS ==================== */
+.meal-deals-banner {
+  text-align: center;
+  margin: 40px auto;
+  padding: 0 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.banner-img {
+  max-width: 520px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+/* ==================== PREMIUM BURGERS BANNER CSS ==================== */
+.premium-banner {
+  text-align: center;
+  margin: 40px auto 30px;
+  padding: 0 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.banner-img {
+  max-width: 550px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.price small {
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== LACHA PARATHA BANNER CSS ==================== */
+.lacha-banner {
+  text-align: center;
+  margin: 40px auto 30px;
+  padding: 0 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.banner-img {
+  max-width: 580px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 25px auto 40px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.price small {
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==================== SIGNATURE ROLL RANGE BANNER CSS ==================== */
+.signature-roll-banner {
+  text-align: center;
+  margin: 40px auto 30px;
+  padding: 0 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.banner-img {
+  max-width: 580px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== FOOD CARD CSS ==================== */
+.food-card {
+  width: 290px;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+/* Price ke aage automatically "RS." dikhane ke liye */
+.price::before {
+  content: "RS. ";
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #c1121f;
+}
+/* ==================== EXCLUSIVE FAMILY DEALS BANNER CSS ==================== */
+.family-deals-banner {
+  text-align: center;
+  margin: 40px auto 30px;
+  padding: 0 15px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.banner-img {
+  max-width: 650px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yellow Badge (HOUSE FAVORITE) */
+.badge-favorite {
+  position: absolute;
+  top: 22px;
+  left: 12px;
+  z-index: 10;
+  background-color: #ffd60a;
+  color: #000000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== BURGER & DEALS BANNER CSS ==================== */
+.burger-deals-banner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 45px auto 30px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.burger-deals-banner .banner-img {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.burger-deals-banner .banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 0 auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+/* Yellow Starburst Badge (NEW ARRIVAL / BEST SELLER) */
+.badge-starburst {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 10;
+  width: 58px;
+  height: 58px;
+  background-color: #ffd60a;
+  color: #000000;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px dashed #e63946;
+  transform: rotate(-12deg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 25px auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yellow Starburst / Flower Badge (NEW ARRIVAL) */
+.badge-starburst {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 10;
+  width: 68px;
+  height: 68px;
+  background-color: #ffd60a;
+  color: #000000;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  clip-path: polygon(
+    50% 0%, 61% 11%, 75% 4%, 79% 19%, 
+    95% 19%, 91% 34%, 100% 45%, 89% 57%, 
+    95% 72%, 80% 77%, 79% 93%, 64% 89%, 
+    54% 100%, 43% 89%, 28% 95%, 24% 80%, 
+    8% 79%, 13% 64%, 0% 54%, 11% 42%, 
+    5% 27%, 20% 22%, 21% 7%, 36% 11%
+  );
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 25px auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yellow Flower / Starburst Badge (NEW ARRIVAL) */
+.badge-starburst {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 10;
+  width: 68px;
+  height: 68px;
+  background-color: #ffd60a;
+  color: #000000;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  clip-path: polygon(
+    50% 0%, 61% 11%, 75% 4%, 79% 19%, 
+    95% 19%, 91% 34%, 100% 45%, 89% 57%, 
+    95% 72%, 80% 77%, 79% 93%, 64% 89%, 
+    54% 100%, 43% 89%, 28% 95%, 24% 80%, 
+    8% 79%, 13% 64%, 0% 54%, 11% 42%, 
+    5% 27%, 20% 22%, 21% 7%, 36% 11%
+  );
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==================== ORIGINAL KOREAN RANGE BANNER CSS ==================== */
+.korean-range-banner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 45px auto 30px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.korean-range-banner .banner-img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.korean-range-banner .banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.cards-grid {
+  max-width: 1320px;
+  margin: 25px auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== WING IT BANNER CSS ==================== */
+.wing-it-banner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 45px auto 30px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.wing-it-banner .banner-img {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.wing-it-banner .banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 0 auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yellow Starburst / Flower Badge (BEST SELLER / NEW ARRIVAL) */
+.badge-starburst {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 10;
+  width: 68px;
+  height: 68px;
+  background-color: #ffd60a;
+  color: #000000;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  clip-path: polygon(
+    50% 0%, 61% 11%, 75% 4%, 79% 19%, 
+    95% 19%, 91% 34%, 100% 45%, 89% 57%, 
+    95% 72%, 80% 77%, 79% 93%, 64% 89%, 
+    54% 100%, 43% 89%, 28% 95%, 24% 80%, 
+    8% 79%, 13% 64%, 0% 54%, 11% 42%, 
+    5% 27%, 20% 22%, 21% 7%, 36% 11%
+  );
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 25px auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Yellow Starburst / Flower Badge (NEW ARRIVAL) */
+.badge-starburst {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 10;
+  width: 68px;
+  height: 68px;
+  background-color: #ffd60a;
+  color: #000000;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  clip-path: polygon(
+    50% 0%, 61% 11%, 75% 4%, 79% 19%, 
+    95% 19%, 91% 34%, 100% 45%, 89% 57%, 
+    95% 72%, 80% 77%, 79% 93%, 64% 89%, 
+    54% 100%, 43% 89%, 28% 95%, 24% 80%, 
+    8% 79%, 13% 64%, 0% 54%, 11% 42%, 
+    5% 27%, 20% 22%, 21% 7%, 36% 11%
+  );
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==================== SOMETHING SWEET BANNER CSS ==================== */
+.something-sweet-banner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 45px auto 30px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.something-sweet-banner .banner-img {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+.something-sweet-banner .banner-subtitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #111111;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 25px auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==================== IT'S FISHTASTIC WIDE BANNER CSS ==================== */
+.fishtastic-banner {
+  max-width: 1320px;
+  margin: 40px auto 30px auto;
+  padding: 0 20px;
+}
+
+.fishtastic-banner .wide-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ==================== CARDS GRID & CARD CSS ==================== */
+.cards-grid {
+  max-width: 1320px;
+  margin: 25px auto 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.food-card {
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #d90429;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #000000;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 18px 0;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000000;
+}
+
+.add-btn {
+  width: 40px;
+  height: 36px;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ==================== CHICKY BITES BANNER CSS ==================== */
+.chicky-bites-banner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 45px auto 30px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.chicky-bites-banner .banner-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.chicky-section {
+  max-width: 1320px;
+  margin: 30px auto;
+  padding: 0 24px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Food Card */
+.food-card {
+  background-color: #ffffff;
+  border: 1.5px solid #f29b9f;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #e31823;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Yellow Badge */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #ffd000;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.card-body {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #000000;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin-bottom: 18px;
+  flex-grow: 1;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 900;
+  color: #000000;
+}
+
+.add-btn {
+  width: 34px;
+  height: 34px;
+  background-color: #e31823;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-btn:hover {
+  background-color: #b81019;
+}
+
+@media (max-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+/* Section Banner Heading (Snacks / Beverages) */
+.menu-section {
+  margin-bottom: 60px;
+}
+
+.section-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 40px 0 35px;
+  text-align: center;
+}
+
+.banner-text h2 {
+  font-size: 56px;
+  font-weight: 900;
+  color: #e31823;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.banner-text p {
+  font-size: 16px;
+  font-weight: 600;
+  color: #222222;
+  margin-top: 6px;
+}
+
+.banner-icon {
+  max-height: 120px;
+  object-fit: contain;
+}
+
+/* 4-Column Card Grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.food-card {
+  background-color: #ffffff;
+  border: 1.5px solid #f29b9f;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #e31823;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Yellow Kids Favourite Badge */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #ffd000;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.card-body {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #000000;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #444444;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 900;
+  color: #000000;
+}
+
+.price small {
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.add-btn {
+  width: 34px;
+  height: 34px;
+  background-color: #e31823;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-btn:hover {
+  background-color: #b81019;
+}
+
+/* App Download Red Banner */
+.app-banner {
+  background-color: #e31823;
+  border-radius: 28px;
+  padding: 45px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  margin: 50px 0 40px;
+  gap: 30px;
+}
+
+.app-content {
+  max-width: 480px;
+}
+
+.app-content h2 {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.app-content p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  opacity: 0.95;
+}
+
+.store-buttons {
+  display: flex;
+  gap: 14px;
+}
+
+.store-btn {
+  background-color: #000000;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #444;
+}
+
+.store-btn i {
+  font-size: 24px;
+}
+
+.store-btn small {
+  display: block;
+  font-size: 10px;
+}
+
+.store-btn strong {
+  font-size: 15px;
+}
+
+.app-visual img {
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+/* Footer Styling */
+.site-footer {
+  border-top: 1px solid #eeeeee;
+  padding-top: 40px;
+  background-color: #ffffff;
+}
+
+.footer-top {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px 30px;
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1fr 1fr;
+  gap: 30px;
+}
+
+.footer-col h4 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #111;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.footer-col p i {
+  color: #e31823;
+  margin-top: 4px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  width: 34px;
+  height: 34px;
+  background-color: #e31823;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #444;
+  font-size: 14px;
+}
+
+.footer-col ul li a:hover {
+  color: #e31823;
+}
+
+.footer-illustration {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-illustration img {
+  width: 100%;
+  display: block;
+}
+
+.footer-bottom {
+  background-color: #e31823;
+  color: #ffffff;
+  text-align: center;
+  padding: 14px;
+  font-size: 13px;
+}
+
+.footer-bottom a {
+  color: #ffffff;
+  text-decoration: underline;
+  margin: 0 4px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .app-banner { flex-direction: column; text-align: center; padding: 30px; }
+  .store-buttons { justify-content: center; }
+  .footer-top { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .menu-grid { grid-template-columns: 1fr; }
+  .banner-text h2 { font-size: 38px; }
+  .banner-icon { display: none; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+/* ==================== 1. APP DOWNLOAD BANNER ==================== */
+.banner-wrapper {
+  max-width: 1320px;
+  margin: 40px auto 30px;
+  padding: 0 24px;
+}
+
+.app-banner {
+  background-color: #e31823;
+  border-radius: 28px;
+  padding: 45px 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  gap: 30px;
+}
+
+.app-content {
+  max-width: 460px;
+}
+
+.app-content h2 {
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 18px;
+  letter-spacing: 0.5px;
+}
+
+.app-content p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 26px;
+  color: #fff2f2;
+}
+
+.store-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.store-btn {
+  background-color: #000000;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #444444;
+  transition: transform 0.2s;
+}
+
+.store-btn:hover {
+  transform: translateY(-2px);
+}
+
+.store-btn i {
+  font-size: 26px;
+}
+
+.store-btn small {
+  display: block;
+  font-size: 10px;
+  color: #cccccc;
+}
+
+.store-btn strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.app-visual img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tagline-heading {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #222222;
+  margin-top: 45px;
+}
+
+/* ==================== 2. FOOTER ==================== */
+.site-footer {
+  border-top: 1px solid #eeeeee;
+  padding-top: 45px;
+  margin-top: 40px;
+  background-color: #ffffff;
+}
+
+.footer-top {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 35px;
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 1fr 1fr;
+  gap: 35px;
+}
+
+.brand-col img {
+  max-width: 170px;
+  height: auto;
+}
+
+.footer-col h4 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 18px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-col p i {
+  color: #e31823;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* Follow Us Social Icons */
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-links a {
+  width: 30px;
+  height: 30px;
+  background-color: #e31823;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.social-links a:hover {
+  background-color: #b81019;
+}
+
+.social-links .divider {
+  color: #cccccc;
+  font-size: 16px;
+}
+
+/* Help Links */
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #333333;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: #e31823;
+}
+
+/* Food Illustration Strip */
+.footer-illustration {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.footer-illustration img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Bottom Red Bar */
+.footer-bottom {
+  background-color: #e31823;
+  color: #ffffff;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 13px;
+}
+
+.footer-bottom strong {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.footer-bottom .f-sep {
+  margin: 0 8px;
+  opacity: 0.7;
+}
+
+.footer-bottom a {
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 992px) {
+  .app-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 25px;
+  }
+  .store-buttons {
+    justify-content: center;
+  }
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .app-content h2 {
+    font-size: 36px;
+  }
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+}
